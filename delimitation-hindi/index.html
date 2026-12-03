@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Will delimitation make it easier to impose Hindi?</title>
+<meta name="description" content="A plain-language explainer: what the Constitution says about Hindi, the two routes to change it, and the Lok Sabha seat numbers before and after the delimitation bill.">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Will delimitation make it easier to impose Hindi?">
+<meta property="og:description" content="A plain-language explainer: the current language law, the two routes to change it, and the seat numbers before and after the bill.">
+<meta property="og:url" content="https://skparidhi.github.io/delimitation-hindi/">
+<meta property="og:image" content="https://skparidhi.github.io/delimitation-hindi/preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://skparidhi.github.io/delimitation-hindi/">
+<meta name="theme-color" content="#f7f5f0">
+<style>
+  :root { --ink: #1f2328; --text: #33383d; --muted: #6b7178; --line: #e3e0d8; --paper: #f7f5f0; --card: #fff; --accent: #2f5d8a; --accent-soft: #eaf0f6; }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { margin: 0; background: var(--paper); color: var(--text); font: 400 18px/1.7 Georgia, "Iowan Old Style", "Noto Serif", serif; -webkit-font-smoothing: antialiased; }
+  .sans, h1, h2, h3, table, .kicker, .note, footer { font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", sans-serif; }
+  main { max-width: 700px; margin: 0 auto; padding: 40px 20px 64px; }
+  .kicker { font-size: .75rem; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--accent); }
+  h1 { font-size: clamp(1.9rem, 7vw, 2.75rem); line-height: 1.12; letter-spacing: -0.02em; color: var(--ink); margin: 12px 0 16px; font-weight: 700; }
+  .dek { font-style: italic; color: var(--muted); font-size: 1rem; margin: 0 0 28px; }
+  h2 { font-size: 1.3rem; line-height: 1.3; color: var(--ink); margin: 48px 0 14px; font-weight: 700; letter-spacing: -0.01em; }
+  h2 .num { display: inline-grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: var(--accent-soft); color: var(--accent); font-size: .9rem; margin-right: 10px; vertical-align: 2px; }
+  h3 { font-size: 1.05rem; color: var(--ink); margin: 0 0 12px; }
+  p { margin: 0 0 16px; }
+  strong { color: var(--ink); }
+  ul, ol { padding-left: 1.25em; margin: 0 0 18px; }
+  li { margin-bottom: 10px; }
+  hr { border: 0; border-top: 1px solid var(--line); margin: 40px 0; }
+  .answer { background: var(--card); border-left: 4px solid var(--accent); border-radius: 0 12px 12px 0; padding: 18px 20px; margin: 24px 0; }
+  .answer p:last-child { margin: 0; }
+  .callout { background: var(--accent-soft); border-radius: 12px; padding: 16px 18px; margin: 20px 0; }
+  .callout p { margin: 0; }
+  table { width: 100%; border-collapse: collapse; font-size: .92rem; line-height: 1.5; background: var(--card); border-radius: 12px; overflow: hidden; margin: 8px 0 12px; box-shadow: 0 0 0 1px var(--line); }
+  th, td { text-align: left; vertical-align: top; padding: 12px 14px; border-bottom: 1px solid var(--line); }
+  thead th { background: #efece4; color: var(--ink); font-weight: 600; font-size: .8rem; text-transform: uppercase; letter-spacing: .06em; }
+  tbody tr:last-child td { border-bottom: 0; }
+  td:first-child { color: var(--ink); }
+  .nums td:not(:first-child), .nums th:not(:first-child) { text-align: right; white-space: nowrap; }
+  .note { font-size: .82rem; color: var(--muted); font-style: italic; margin-top: 6px; }
+  .bottom { background: var(--card); border-radius: 16px; padding: 22px 22px 8px; box-shadow: 0 0 0 1px var(--line); }
+  .closing { font-size: 1.15rem; color: var(--ink); font-style: italic; margin-top: 24px; }
+  .sources { font-size: .95rem; }
+  .sources li { word-break: break-word; }
+  a { color: var(--accent); text-underline-offset: 3px; }
+  footer { font-size: .82rem; color: var(--muted); font-style: italic; border-top: 1px solid var(--line); padding-top: 20px; margin-top: 32px; }
+  /* Route table: stacked cards on phones */
+  @media (max-width: 600px) {
+    body { font-size: 17px; }
+    main { padding-top: 28px; }
+    table.stack, table.stack tbody, table.stack tr, table.stack td { display: block; width: 100%; }
+    table.stack thead { display: none; }
+    table.stack { background: none; box-shadow: none; }
+    table.stack tr { background: var(--card); border-radius: 12px; box-shadow: 0 0 0 1px var(--line); margin-bottom: 12px; overflow: hidden; }
+    table.stack td { border-bottom: 1px solid var(--line); padding: 10px 14px; }
+    table.stack td:first-child { background: #efece4; font-size: 1rem; }
+    table.stack td:last-child { border-bottom: 0; }
+    table.stack td[data-label]::before { content: attr(data-label); display: block; font-size: .7rem; font-weight: 600; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); margin-bottom: 2px; }
+    .nums { font-size: .85rem; }
+    .nums th, .nums td { padding: 10px 10px; }
+    .nums td:not(:first-child), .nums th:not(:first-child) { white-space: normal; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <div class="kicker">Explainer · Delimitation &amp; language</div>
+  <h1>Will delimitation make it easier to impose Hindi?</h1>
+  <p class="dek">A plain-language explainer, written December 2026, after the Lok Sabha passed the Constitution (132nd Amendment) Bill.</p>
+
+  <p>Many people in Tamil Nadu worry that once Parliament grows to 824 seats, the Hindi-speaking states will have enough power to push through a law making Hindi India's "national language", or forcing it on everyone. It is a fair question to ask.</p>
+  <div class="answer"><p>The short answer is: <strong>under the bill that was just passed, it will not become any easier than it is today.</strong> But the reasons why, and the places where real risks remain, are worth understanding.</p></div>
+
+  <h2><span class="num">1</span>First, what does the Constitution say about Hindi today?</h2>
+  <ul>
+    <li><strong>India has no "national language".</strong> The Constitution never uses that phrase. The Gujarat High Court said so plainly in 2010.</li>
+    <li><strong>Hindi is the "official language of the Union"</strong> (Article 343). That means the language the central government works in.</li>
+    <li><strong>English continues alongside Hindi.</strong> After the anti-Hindi agitation of 1965, Parliament amended the Official Languages Act in 1967. Since then, English can only be dropped after <strong>every state that has not adopted Hindi passes a resolution</strong> asking for it, <em>and</em> both Houses of Parliament agree.</li>
+    <li><strong>22 languages, including Tamil</strong>, are listed in the Eighth Schedule. Each state chooses its own official language (Article 345).</li>
+  </ul>
+  <div class="callout"><p>So today, Tamil Nadu (and every other non-Hindi state) effectively holds a veto on dropping English.</p></div>
+
+  <h2><span class="num">2</span>How could someone try to make Hindi compulsory?</h2>
+  <p>There are two very different routes, and they need very different numbers.</p>
+  <table class="stack">
+    <thead><tr><th>Route</th><th>What it would change</th><th>Votes needed</th></tr></thead>
+    <tbody>
+      <tr><td><strong>A. Ordinary law</strong></td><td data-label="What it would change">Amend the Official Languages Act to remove the non-Hindi states' veto, or change rules on central government work or education</td><td data-label="Votes needed"><strong>Simple majority</strong> in both Houses. If the Rajya Sabha refuses, a joint sitting can decide.</td></tr>
+      <tr><td><strong>B. Constitutional amendment</strong></td><td data-label="What it would change">Declare a "national language", or rewrite Articles 343–351</td><td data-label="Votes needed"><strong>Two-thirds</strong> of members voting in <em>each</em> House, and a majority of each House's total strength. State ratification is <strong>not</strong> required for this part of the Constitution.</td></tr>
+    </tbody>
+  </table>
+  <p>Notice something important: <strong>route A has always needed only a simple majority.</strong> The protection for English sits in an ordinary law, not in the Constitution. That was true before delimitation, and it stays true after.</p>
+
+  <h2><span class="num">3</span>What does the new delimitation bill actually change?</h2>
+  <p>The Constitution (132nd Amendment) Bill does three main things:</p>
+  <ol>
+    <li>Every state's Lok Sabha seats go up by the <strong>same 50%</strong>. The House grows from 543 to 824.</li>
+    <li>Each state's <strong>share</strong> of seats is <strong>frozen until 2051</strong>.</li>
+    <li>Boundaries <em>within</em> each state are redrawn using the 2011 Census.</li>
+  </ol>
+  <div class="callout"><p>Because every state grows by the same percentage, <strong>the balance between states does not move.</strong></p></div>
+
+  <h2><span class="num">4</span>The numbers: Hindi-speaking states before and after</h2>
+  <p>"Hindi-speaking states" here means the ten states and UTs where Hindi is the main official language: Uttar Pradesh, Bihar, Madhya Pradesh, Rajasthan, Jharkhand, Chhattisgarh, Haryana, Delhi, Uttarakhand and Himachal Pradesh.</p>
+  <table class="nums">
+    <thead><tr><th></th><th>Today</th><th>After the bill</th></tr></thead>
+    <tbody>
+      <tr><td>Lok Sabha seats of Hindi-speaking states</td><td>225 of 543</td><td>340 of 824</td></tr>
+      <tr><td>Their share</td><td><strong>41.4%</strong></td><td><strong>41.3%</strong></td></tr>
+      <tr><td>Two-thirds needed for a constitutional amendment</td><td>66.7%</td><td>66.7%</td></tr>
+      <tr><td>Extra support needed from non-Hindi states</td><td>about <strong>43%</strong> of their MPs</td><td>about <strong>43%</strong> of their MPs</td></tr>
+      <tr><td>Rajya Sabha</td><td>unchanged (245 seats)</td><td>unchanged</td></tr>
+    </tbody>
+  </table>
+  <p class="note">Post-bill numbers apply the bill's rule of +50% with halves rounded up. Seat counts from the current Lok Sabha.</p>
+  <div class="answer"><p><strong>The Hindi-speaking states cannot reach two-thirds on their own, either today or after the bill.</strong> They would need roughly 4 in 10 MPs from the rest of India to join them, which is exactly the situation today.</p></div>
+
+  <h2><span class="num">5</span>So where is the real risk?</h2>
+  <p>Your worry is not baseless. It just points at the wrong thing. The real risks are these:</p>
+  <ol>
+    <li><strong>It never depended on seat numbers.</strong> Any government with a simple majority could already amend the Official Languages Act tomorrow. What has stopped it since 1967 is <strong>politics</strong>: the memory of the 1965 agitation and the cost of angering every non-Hindi state, not arithmetic.</li>
+    <li><strong>Parties, not regions, vote.</strong> MPs from Gujarat, Maharashtra, Karnataka or Odisha may vote with their national party rather than with "non-Hindi India". A party with two-thirds nationwide could amend the Constitution with or without delimitation.</li>
+    <li><strong>The alternative would have been worse.</strong> If seats had been reallocated by the 2027 population, as the Constitution otherwise required, northern states would have gained sharply. PRS estimates that Uttar Pradesh and Bihar alone would rise from 21.8% to 25.7% of seats, while Tamil Nadu would fall from 59 to 43 seats. <em>That</em> version would have strengthened the Hindi belt. The bill that passed avoids it.</li>
+    <li><strong>2051.</strong> The freeze on state shares ends in 2051. If seats are then shared by population, the Hindi-speaking states' share will likely grow. That is the date to watch.</li>
+    <li><strong>A small shift in joint sittings.</strong> A bigger Lok Sabha means the Lok Sabha outweighs the Rajya Sabha more in a joint sitting (77% of members instead of 69%). That makes it slightly easier for whichever side controls the Lok Sabha to push an ordinary law past a reluctant Rajya Sabha. It does not favour Hindi states over others.</li>
+  </ol>
+
+  <h2><span class="num">6</span>Bottom line</h2>
+  <div class="bottom">
+    <ul>
+      <li>Delimitation under this bill <strong>does not make a "Hindi as national language" law easier.</strong> The Hindi-speaking states' share stays at about 41%, far below two-thirds.</li>
+      <li>The protection for English and regional languages has always rested mainly on an <strong>ordinary law plus political will</strong>, and that has not changed.</li>
+      <li>The real things to watch are <strong>national politics</strong> (any party winning a huge majority), any attempt to <strong>amend the Official Languages Act</strong>, and what happens to seat shares <strong>after 2051</strong>.</li>
+    </ul>
+  </div>
+  <p class="closing">Staying alert is reasonable. Blaming delimitation for a risk it does not create is not.</p>
+
+  <hr>
+  <h3 class="sans">Sources</h3>
+  <ul class="sources">
+    <li>PRS Legislative Research, <em>The Delimitation (Second) Bill, 2026</em>: <a href="https://prsindia.org/billtrack/the-delimitation-second-bill-2026" rel="noopener" target="_blank">prsindia.org/billtrack/the-delimitation-second-bill-2026</a></li>
+    <li>The Thursday Times, <em>India's delimitation deal: what it settles and what it leaves open</em> (1 Dec 2026): <a href="https://thursdaytimes.com/2026/12/01/analysis/india-delimitation-bill-what-is-settled-what-is-open/" rel="noopener" target="_blank">thursdaytimes.com/2026/12/01/analysis/india-delimitation-bill-what-is-settled-what-is-open/</a></li>
+    <li>Official Languages Act, 1963 (as amended in 1967): <a href="https://en.wikipedia.org/wiki/Official_Languages_Act,_1963" rel="noopener" target="_blank">en.wikipedia.org/wiki/Official_Languages_Act,_1963</a></li>
+    <li>Article 368 (amendment procedure): <a href="https://constitutionofindia.net/articles/article-368-power-of-parliament-to-amend-the-constitution-and-procedure-therefor" rel="noopener" target="_blank">constitutionofindia.net/articles/article-368-power-of-parliament-to-amend-the-constitution-and-procedure-therefor</a></li>
+  </ul>
+
+  <footer>This article explains the law and the numbers; it is not legal advice. Seat figures for "after the bill" are calculations based on the bill's stated rule. At the time of writing, the bill still needed Rajya Sabha approval, ratification by half the states and Presidential assent.</footer>
+</main>
+</body>
+</html>
