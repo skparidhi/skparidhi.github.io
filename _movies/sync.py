@@ -87,15 +87,16 @@ def from_export(films):
     watched, ratings, reviews = table("watched.csv"), table("ratings.csv"), table("reviews.csv", required=False)
     key = lambda row: (clean(row["Name"]).casefold(), row["Year"])
     rated = {r["Letterboxd URI"]: half_stars(r["Rating"]) for r in ratings}
+    rated_by_name = {key(r): half_stars(r["Rating"]) for r in ratings}   # in case the addresses differ between files
     reviewed = {key(r): r["Letterboxd URI"] for r in reviews or []}
     mine = {(f.title.casefold(), str(f.year)): f for f in films}
-    notes, keep = [], set()
+    notes, keep, lost, rerated = [], set(), 0, 0
     for row in watched:
         uri, year = row["Letterboxd URI"], row["Year"]
         if not year.isdigit() or not SHORT.fullmatch(uri):
             notes.append(f"Skipped {row['Name']}: no year or address")
             continue
-        rating, film = rated.get(uri, 0), mine.get(key(row))
+        rating, film = rated.get(uri) or rated_by_name.get(key(row), 0), mine.get(key(row))
         if film and id(film) in keep:
             film = None                                         # two different films with one name and year
         if not film:
@@ -104,6 +105,7 @@ def from_export(films):
             notes.append(f"Added {film.title} ({year})")
         elif film.rating != rating:
             notes.append(f"{film.title}: {film.rating / 2:g} to {rating / 2:g} stars")
+            lost, rerated = lost + (not rating), rerated + 1
             film.rating = rating
         keep.add(id(film))
         if reviews is not None:
@@ -113,6 +115,9 @@ def from_export(films):
     if len(gone) > max(5, len(films) // 10):
         raise Problem(f"This export would remove {len(gone)} films from the site, which looks wrong. Nothing was changed. "
                       "Check that watched.csv is the complete, latest export.")
+    if lost > max(5, len(films) // 20) or rerated > max(20, len(films) // 4):
+        raise Problem(f"This export would change {rerated} ratings and clear {lost} of them, which looks wrong. Nothing was changed. "
+                      "Check that watched.csv and ratings.csv come from the same, latest export.")
     for f in gone:
         films.remove(f)
         notes.append(f"Removed {f.title} ({f.year})")
