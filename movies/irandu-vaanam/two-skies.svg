@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 520" role="img" aria-label="One school under two skies: morning with saplings on the left, night with grown trees on the right">
+<defs>
+<linearGradient id="d" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7fc4e8"/><stop offset="1" stop-color="#fde3b8"/></linearGradient>
+<linearGradient id="n" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0c1440"/><stop offset="1" stop-color="#4a3f86"/></linearGradient>
+<linearGradient id="t" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#ffe9c4"/></linearGradient>
+<clipPath id="L"><path d="M0 0H600V520H0z"/></clipPath><clipPath id="R"><path d="M600 0H1200V520H600z"/></clipPath>
+<g id="tree"><path d="M-6 0L-3-120H3L6 0z" fill="#2a1f3d"/><path d="M0-240C46-236 62-196 50-166C70-140 50-98 0-100C-50-98-70-140-50-166C-62-196-46-236 0-240z" fill="#1d5a50"/><path d="M0-240C46-236 62-196 50-166C70-140 50-98 0-100C26-140 26-200 0-240z" fill="#2c7a68"/></g>
+<g id="sap"><path d="M-1.5 0V-34H1.5V0z" fill="#6b4a2b"/><path d="M0-30C-20-32-24-46-22-54C-8-54 0-44 0-30zM0-34C18-36 24-50 20-60C6-58 0-48 0-34z" fill="#4f9a4a"/></g>
+</defs>
+<g clip-path="url(#L)">
+<path fill="url(#d)" d="M0 0H600V520H0z"/><circle cx="190" cy="150" r="54" fill="#fff4d6"/>
+<path d="M0 320C120 230 220 260 330 300C430 220 520 220 600 262V520H0z" fill="#9cc3b8"/>
+<path d="M0 390C160 320 300 370 420 350C500 336 560 350 600 356V520H0z" fill="#6aa583"/>
+<path d="M0 436C200 408 420 420 600 424V520H0z" fill="#4a8562"/>
+<path d="M420 250H600V430H420z" fill="#e6d3b3"/><path d="M396 256L440 196H600V256z" fill="#b5694a"/><path d="M420 256H600V268H420z" fill="#c9b08a"/>
+<path d="M448 300H494V356H448zM520 300H566V356H520z" fill="#7d6a55"/><path d="M432 380l20 10-8 22 16 18M540 268l-8 16 10 12" fill="none" stroke="#a98f6b" stroke-width="3"/>
+<use href="#sap" x="90" y="462"/><use href="#sap" x="180" y="474"/><use href="#sap" x="270" y="460"/><use href="#sap" x="352" y="476"/>
+</g>
+<g clip-path="url(#R)">
+<path fill="url(#n)" d="M600 0H1200V520H600z"/>
+<g fill="#fff"><circle cx="660" cy="60" r="2"/><circle cx="730" cy="130" r="1.6"/><circle cx="790" cy="50" r="2.4"/><circle cx="860" cy="110" r="1.6"/><circle cx="1100" cy="60" r="2"/><circle cx="1150" cy="150" r="2.4"/><circle cx="1050" cy="190" r="1.6"/><circle cx="690" cy="180" r="1.6"/><circle cx="930" cy="40" r="1.8"/></g>
+<path d="M1084 40L926 134L934 146z" fill="url(#t)"/><circle cx="930" cy="140" r="9" fill="#ffe9c4"/>
+<path d="M600 262C690 300 760 220 860 250C980 290 1080 230 1200 300V520H600z" fill="#3a3a7a"/>
+<path d="M600 356C740 372 900 320 1200 380V520H600z" fill="#2a2f63"/>
+<path d="M600 424C800 430 1000 408 1200 436V520H600z" fill="#1b2149"/>
+<path d="M600 250H780V430H600z" fill="#5c78b8"/><path d="M600 196H760L804 256H600z" fill="#c4566a"/><path d="M600 256H780V268H600z" fill="#3f558f"/>
+<path d="M634 300H680V356H634zM706 300H752V356H706z" fill="#ffd98a"/><path d="M655 300h4v56h-4zM727 300h4v56h-4z" fill="#5c78b8"/>
+<use href="#tree" x="870" y="462"/><use href="#tree" x="960" y="478"/><use href="#tree" x="1052" y="462"/><use href="#tree" x="1140" y="480"/>
+</g>
+<path d="M0 118Q300 210 600 172Q900 210 1200 118" fill="none" stroke="#1d1d1f" stroke-width="3"/><path d="M597 166h6v32h-6z" fill="#1d1d1f"/>
+</svg>
