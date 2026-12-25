@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>${title}</title>
+<meta name="description" content="${intro_attr}">
+<meta property="og:type" content="article">
+<meta property="og:title" content="${title_attr}">
+<meta property="og:description" content="${intro_attr}">
+<meta property="og:url" content="https://skparidhi.github.io/movies/${film}/">
+<meta property="og:image" content="https://skparidhi.github.io/movies/${film}/${preview}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://skparidhi.github.io/movies/${film}/">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#07090c">
+<script>document.documentElement.classList.add('js')</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/movies/movies.css">
+</head>
+<body>
+<header class="opening">
+  <div class="sky" aria-hidden="true"><img src="ambient.jpg" alt=""></div>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="/movies/">‹ Movies</a></nav>
+  <div class="in">
+    <div>
+      <h1>${title}</h1>
+      <p class="dek">${intro}</p>${verdict}
+      <p class="by">By Paridhi Subbaian Kaliamoorthy · <time datetime="${date}">${day}</time></p>
+    </div>
+    <div class="poster"><img src="poster.jpg" width="${w}" height="${h}" alt="${alt}" style="view-transition-name:poster-${film}"></div>
+  </div>
+</header>
+<main class="read">${spoilers}
+  <article>
+${body}
+  </article>${about}
+  <p class="next"><a class="btn quiet" href="/movies/">See every film I’ve rated</a></p>
+</main>
+<footer><a href="/movies/">All movie reviews</a><a href="/">skparidhi.github.io</a></footer>
+</body>
+</html>

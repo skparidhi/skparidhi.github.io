@@ -1,0 +1,75 @@
+# Keeps skparidhi.github.io/movies up to date. How it works: _movies/README.md
+name: Update movies
+
+on:
+  schedule:
+    - cron: "23 3 * * *"   # every day at 8:53 am India time
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["_movies/**", ".github/workflows/movies.yml"]
+
+permissions: {}
+
+concurrency:
+  group: movies
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write   # save the rebuilt pages
+      pages: write      # ask GitHub to publish them
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Check uploaded files
+        run: |
+          extra=$(find _movies/import -type f ! -name README.md ! -name watched.csv ! -name ratings.csv ! -name reviews.csv)
+          if [ -n "$extra" ]; then
+            echo "::error::Only watched.csv, ratings.csv and reviews.csv belong in _movies/import. Please delete: $(echo "$extra" | tr '\n' ' ')- a Letterboxd zip or profile.csv contains your email address, and this repository is public."
+            exit 1
+          fi
+
+      - name: Import a Letterboxd export
+        run: |
+          if ls _movies/import/*.csv >/dev/null 2>&1; then
+            python3 _movies/sync.py import
+            rm _movies/import/*.csv
+          fi
+
+      - name: Read the Letterboxd feed
+        # A new review should still publish on a day when Letterboxd is unreachable
+        continue-on-error: ${{ github.event_name == 'push' }}
+        run: |
+          if ! curl -fsSL --retry 3 --retry-delay 20 --max-time 60 -o "$RUNNER_TEMP/feed.xml" https://letterboxd.com/skparidhi/rss/; then
+            echo "::error::Letterboxd could not be reached. The site is unchanged, and tomorrow's run will try again."
+            exit 1
+          fi
+          python3 _movies/sync.py "$RUNNER_TEMP/feed.xml"
+
+      - name: Rebuild the pages
+        run: |
+          python3 -m venv "$RUNNER_TEMP/py"
+          "$RUNNER_TEMP/py/bin/pip" install -q --disable-pip-version-check pillow==12.0.0
+          "$RUNNER_TEMP/py/bin/python" _movies/build.py
+
+      - name: Publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git add -A _movies movies
+          if git diff --cached --quiet; then
+            echo "The site is already up to date."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -qm "Movies: automatic update"
+          git pull -q --rebase
+          git push -q
+          if [ "$GITHUB_REF_NAME" = "main" ]; then
+            gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds" --silent
+          fi
