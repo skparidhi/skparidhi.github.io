@@ -1,0 +1,20 @@
+name: Feed test
+on:
+  push:
+    branches: [movies/letterboxd-sync]
+permissions: {}
+jobs:
+  feed:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - run: |
+          curl -sS -L --max-time 30 -o feed.xml -w 'status=%{http_code} type=%{content_type} bytes=%{size_download}\n' https://letterboxd.com/skparidhi/rss/
+          echo "items=$(grep -c '<letterboxd:filmTitle>' feed.xml)"; head -c 200 feed.xml
+          python3 --version
+          python3 - <<'PY'
+          import urllib.request
+          try:
+              r = urllib.request.urlopen("https://letterboxd.com/skparidhi/rss/", timeout=30); print("python", r.status, len(r.read()))
+          except Exception as e: print("python", e)
+          PY
