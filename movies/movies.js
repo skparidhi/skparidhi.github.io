@@ -15,7 +15,8 @@
     on: true,
     light: 0, vl: 0, size: 1, vs: 0, wake: 0,
   }));
-  function fold(s) { return s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase(); }
+  // Search ignores accents, apostrophes and punctuation: "schindlers list", "wall-e" and "bahubali" all work.
+  function fold(s) { return s.normalize('NFD').replace(/[\u0300-\u036f'’‘·]/g, '').toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ' ').trim(); }
   const stars = r => '★'.repeat(r >> 1) + (r % 2 ? '½' : '');
   const spoken = r => (r ? `${r / 2} out of 5` : 'not rated');
 
@@ -24,7 +25,7 @@
   const ramp = [null, ...$$('.bars button').map(b => rgb(b.style.getPropertyValue('--c').trim()))];
   function rgb(h) { return [1, 3, 5].map(k => parseInt(h.slice(k, k + 2), 16)); }
   const NIGHT = [16, 20, 27], WHITE = [255, 252, 244];
-  let W = 0, H = 0, perRow = 37, pitch = 20, current = -1, pinned = -1, pointer = null, opened = false, raf = 0, last = 0;
+  let W = 0, H = 0, perRow = 37, pitch = 20, current = -1, pinned = -1, pointer = null, opened = false, raf = 0, last = 0, dpr = 1;
 
   function layout() {
     W = seats.clientWidth;
@@ -48,10 +49,11 @@
       y += p * (wide ? 1.06 : 1);
     }
     H = Math.ceil(y + pitch * 0.3);
-    const dpr = Math.min(devicePixelRatio || 1, 2);
+    dpr = Math.min(devicePixelRatio || 1, 2);
     canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr);
     canvas.style.height = H + 'px';
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    draw();                                       // resizing clears the canvas, so repaint in the same frame
     run();
   }
 
@@ -143,14 +145,20 @@
     if (i >= 0) { show(i); if (keep) pinned = i; }
     run();
   }
+  let before = null;
   seats.addEventListener('pointerdown', e => {
     if (e.button) return;
+    before = { current, pinned };
     pick(e, true);
   });
-  seats.addEventListener('pointermove', e => pick(e, e.pointerType !== 'mouse'));
+  seats.addEventListener('pointermove', e => pick(e, e.pointerType !== 'mouse' && e.buttons > 0));
   const leave = () => { pointer = null; if (pinned >= 0) show(pinned); run(); };
   seats.addEventListener('pointerleave', leave);
-  seats.addEventListener('pointercancel', leave);
+  seats.addEventListener('pointercancel', () => {  // the touch turned out to be a page scroll, so undo it
+    pointer = null;
+    if (before) { pinned = before.pinned; show(before.current); }
+    run();
+  });
   seats.addEventListener('keydown', e => {
     if (e.ctrlKey || e.metaKey || e.altKey) return;
     const lit = films.filter(f => f.on);
@@ -174,6 +182,7 @@
     if (!from.length) return;
     pinned = from[Math.floor(Math.random() * from.length)].i;
     show(pinned);
+    $('.said').textContent = seats.getAttribute('aria-valuetext');
     const b = $('.screen').getBoundingClientRect();
     if (b.top < 0) $('.screen').scrollIntoView({ block: 'center', behavior: calm.matches ? 'auto' : 'smooth' });
   });
@@ -184,10 +193,10 @@
   let rating = null, query = '', order = 'year';
 
   function apply() {
-    const words = fold(query).split(/\s+/).filter(Boolean);
+    const words = fold(query).split(' ').filter(Boolean), joined = words.join('');
     let n = 0;
     for (const f of films) {
-      f.on = (rating === null || f.r === rating) && words.every(w => f.key.includes(w) || String(f.year) === w);
+      f.on = (rating === null || f.r === rating) && (words.every(w => f.key.includes(w) || String(f.year) === w) || f.key.replaceAll(' ', '').includes(joined));
       f.li.hidden = !f.on;
       n += f.on;
     }
@@ -198,11 +207,13 @@
     count.textContent = `${n} ${n === 1 ? 'film' : 'films'}` + (rating === null ? '' : rating ? ` rated ${rating / 2}` : ' not rated yet');
     clear.hidden = !filtered;
     empty.hidden = n > 0;
-    if (current >= 0 && !films[current].on) { pinned = -1; show(-1); }
+    if (pinned >= 0 && !films[pinned].on) pinned = -1;
+    if (current >= 0 && !films[current].on) show(pinned);
     run();
   }
   for (const b of dials) b.addEventListener('click', () => { const r = +b.dataset.r; rating = rating === r ? null : r; apply(); });
-  search.addEventListener('input', () => { query = search.value; apply(); });
+  const toTop = () => { if ($('.log').getBoundingClientRect().top < 0) $('.log').scrollIntoView(); };
+  search.addEventListener('input', () => { query = search.value; apply(); toTop(); });
   clear.addEventListener('click', () => { rating = null; query = search.value = ''; apply(); count.focus({ preventScroll: true }); });
 
   const name = new Intl.Collator('en', { numeric: true, ignorePunctuation: true });
@@ -228,8 +239,8 @@
       } else h.textContent = order === 'rating' ? 'Not rated' : k;
       for (const f of fs) {
         const a = $('.t', f.li);
-        $('.y', a)?.remove();
-        if (order !== 'year') { const y = document.createElement('span'); y.className = 'y'; y.textContent = f.year; a.append(y); }
+        a.textContent = f.title;
+        if (order !== 'year') { const y = document.createElement('span'); y.className = 'y'; y.textContent = f.year; a.append(' ', y); }
         ul.append(f.li);
       }
       s.append(h, ul);
@@ -242,12 +253,15 @@
     order = b.dataset.by;
     for (const o of $$('.sort button')) o.setAttribute('aria-pressed', o === b);
     arrange();
-    const top = $('.log').getBoundingClientRect().top;
-    if (top < 0) $('.log').scrollIntoView();
+    toTop();
   });
 
   /* ---------- Start ---------- */
   new ResizeObserver(() => { if (seats.clientWidth !== W) layout(); }).observe(seats);
+  (function watchZoom() {                          // stay sharp after zooming or changing monitor
+    matchMedia(`(resolution: ${devicePixelRatio}dppx)`).addEventListener('change', () => { layout(); watchZoom(); }, { once: true });
+  })();
+  seats.setAttribute('aria-valuemax', films.length);
   layout();
   new IntersectionObserver((es, io) => {
     if (!es.some(e => e.isIntersecting)) return;

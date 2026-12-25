@@ -38,10 +38,11 @@
   </div>
 </header>
 <main>
-  <section class="house" aria-label="Film seat map">
+  <section class="house">
+    <h2 class="sr">Every film as a cinema seat</h2>
     <div class="screen">
       <div class="idle">
-        <h2 class="title"><!--total-->407<!--/total--> films, one seat each</h2>
+        <p class="title"><!--total-->407<!--/total--> films, one seat each</p>
         <p class="sub">The brighter the seat, the more I loved it.</p>
       </div>
       <div class="now" hidden>
@@ -50,18 +51,19 @@
         <p class="go"><a class="mine" href="#" rel="noopener">Read my review</a><a class="lb" href="#" target="_blank" rel="noopener">See it on Letterboxd</a></p>
       </div>
     </div>
-    <div class="seats" role="slider" tabindex="0" aria-label="Films, newest to oldest" aria-valuemin="1" aria-valuemax="407" aria-valuenow="1" aria-valuetext="No film chosen"><canvas aria-hidden="true"></canvas></div>
+    <div class="seats" role="slider" tabindex="0" aria-label="Films, newest to oldest. Left and right move one seat, up and down move one row" aria-valuemin="1" aria-valuemax="407" aria-valuenow="1" aria-valuetext="No film chosen"><canvas aria-hidden="true"></canvas></div>
     <div class="usher">
       <span class="mouse">Newest films sit in front. Click a seat to keep it on screen.</span><span class="touch">Newest films sit in front. Slide along the seats.</span>
       <button class="btn quiet surprise" type="button">Pick one for me</button>
+      <span class="sr said" role="status"></span>
     </div>
     <div class="dial">
       <h3>How I rated them</h3>
       <div class="bars" role="group" aria-label="Show one rating">
 <!--bars-->
-<button type="button" data-r="1" aria-pressed="false" aria-label="0.5 out of 5, 9 films" style="--c:#3d4f74;--h:0.075"><span class="n">9</span><i></i><span class="l">½</span></button>
-<button type="button" data-r="2" aria-pressed="false" aria-label="1 out of 5, 3 films" style="--c:#4d5a7c;--h:0.025"><span class="n">3</span><i></i><span class="l">1</span></button>
-<button type="button" data-r="3" aria-pressed="false" aria-label="1.5 out of 5, 4 films" style="--c:#636482;--h:0.033"><span class="n">4</span><i></i><span class="l">1½</span></button>
+<button type="button" data-r="1" aria-pressed="false" aria-label="0.5 out of 5, 9 films" style="--c:#4a5f89;--h:0.075"><span class="n">9</span><i></i><span class="l">½</span></button>
+<button type="button" data-r="2" aria-pressed="false" aria-label="1 out of 5, 3 films" style="--c:#56618b;--h:0.025"><span class="n">3</span><i></i><span class="l">1</span></button>
+<button type="button" data-r="3" aria-pressed="false" aria-label="1.5 out of 5, 4 films" style="--c:#68678a;--h:0.033"><span class="n">4</span><i></i><span class="l">1½</span></button>
 <button type="button" data-r="4" aria-pressed="false" aria-label="2 out of 5, 20 films" style="--c:#7d6f85;--h:0.167"><span class="n">20</span><i></i><span class="l">2</span></button>
 <button type="button" data-r="5" aria-pressed="false" aria-label="2.5 out of 5, 9 films" style="--c:#987a82;--h:0.075"><span class="n">9</span><i></i><span class="l">2½</span></button>
 <button type="button" data-r="6" aria-pressed="false" aria-label="3 out of 5, 71 films" style="--c:#b38778;--h:0.592"><span class="n">71</span><i></i><span class="l">3</span></button>

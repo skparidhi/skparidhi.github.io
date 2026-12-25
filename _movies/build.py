@@ -10,7 +10,7 @@ import collections, html, pathlib, re
 HERE = pathlib.Path(__file__).parent
 PAGE = HERE.parent / "movies" / "index.html"
 ON_SITE = {"irandu-vaanam": "/movies/irandu-vaanam/"}  # reviews written for this site
-RAMP = ["#3d4f74", "#4d5a7c", "#636482", "#7d6f85", "#987a82",
+RAMP = ["#4a5f89", "#56618b", "#68678a", "#7d6f85", "#987a82",
         "#b38778", "#cb976d", "#e2ab6a", "#f2c47c", "#ffe3a8"]
 
 
