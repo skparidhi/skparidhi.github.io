@@ -42,8 +42,8 @@
   h1 { font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter", system-ui, sans-serif; font-weight: 650; line-height: 1.05; letter-spacing: -0.03em; text-wrap: balance; }
   .crumbs { font-size: 0.92rem; color: var(--ink-3); }
   footer { margin-top: 4rem; padding-top: 1.5rem; border-top: 1px solid var(--line); display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; font-size: 0.9rem; color: var(--ink-3); }
-  main { max-width: 42rem; margin: 0 auto; padding: 2rem 1.5rem 4rem; }
-  h1 { margin-top: 2rem; font-size: clamp(2.3rem, 7vw, 3.6rem); }
+  main { max-width: 44rem; margin: 0 auto; padding: 2rem 1.5rem 4rem; }
+  h1 { margin-top: 2rem; font-size: clamp(2.3rem, 6vw, 3.1rem); }
   .dek { margin-top: 1rem; font-size: clamp(1.15rem, 2.6vw, 1.4rem); line-height: 1.35; letter-spacing: -0.012em; color: var(--ink-2); }
   .by { margin-top: 1.25rem; font-size: 0.92rem; color: var(--ink-3); }
   figure { margin: 2rem 0; }
@@ -52,23 +52,33 @@
   .spoiler { background: var(--surface); border-radius: 1rem; padding: 0.9rem 1.2rem; font-size: 0.97rem; }
   article p { margin-top: 1.35rem; font-size: 1.15rem; line-height: 1.65; }
   article p.big { margin: 2.25rem 0; font-size: clamp(1.5rem, 4vw, 1.9rem); font-weight: 620; line-height: 1.25; letter-spacing: -0.02em; text-wrap: balance; }
+  .top { display: grid; grid-template-columns: minmax(0, 1fr) 14rem; gap: 2.5rem; align-items: center; margin: 2rem 0; }
+  .top h1 { margin-top: 0; }
+  .top img { border-radius: 1rem; }
   .film { margin-top: 3rem; background: var(--surface); border-radius: 1.25rem; padding: 1.25rem 1.5rem; font-size: 0.95rem; color: var(--ink-2); }
   .film b { display: block; color: var(--ink); font-weight: 620; }
+  .film small { display: block; margin-top: 0.6rem; font-size: 0.82rem; color: var(--ink-3); }
+  @media (max-width: 600px) { .top { grid-template-columns: minmax(0, 1fr); gap: 1.75rem; } .top img { width: 70%; max-width: 16rem; } }
 </style>
 </head>
 <body>
 <main>
   <nav class="crumbs"><a href="/">Paridhi</a> › <a href="/movies/">Movies</a></nav>
+  <header class="top">
+    <div>
   <h1>She Said No. He Went Back Five Years.</h1>
   <p class="dek">Irandu Vaanam is beautifully made and easy to love. That’s why we should talk about what it calls romance.</p>
   <p class="by">By Paridhi Subbaian Kaliamoorthy · <time datetime="2026-12-25">25 December 2026</time></p>
+    </div>
+    <img src="poster.jpg" width="780" height="1170" alt="Official Irandu Vaanam poster: Jeeva and Kayal facing opposite ways against a cloudy sky.">
+  </header>
+  <p class="spoiler"><strong>Spoilers ahead.</strong> Big ones, including the ending.</p>
+  <article>
+    <p>I know I’m in the minority here. My timeline is full of love for <em>Irandu Vaanam</em>, and I get it. The music is beautiful, the actors are wonderful, and two people talking across five years on a landline is a lovely idea.</p>
   <figure>
     <img src="two-skies.svg" width="1200" height="520" alt="An illustration of one school under two skies: a morning with saplings on the left, a night with grown trees on the right, joined by a telephone line.">
     <figcaption>One school, one phone line, two skies: 2017 and 2022.</figcaption>
   </figure>
-  <p class="spoiler"><strong>Spoilers ahead.</strong> Big ones, including the ending.</p>
-  <article>
-    <p>I know I’m in the minority here. My timeline is full of love for <em>Irandu Vaanam</em>, and I get it. The music is beautiful, the actors are wonderful, and two people talking across five years on a landline is a lovely idea.</p>
     <p>But I came out upset, and I’ve been trying to work out why.</p>
     <p>It comes down to one moment. Jeeva tells Kayal he loves her. She goes cold. She has survived an abusive marriage and she isn’t ready for love. She says no and cuts the call.</p>
     <p>So what does he do? He goes looking for her younger self. The one who hasn’t met him, hasn’t been through that marriage, and hasn’t said no yet.</p>
@@ -83,7 +93,7 @@
     <p>You can love this film. I understand why people do.</p>
     <p class="big">But a woman’s no is not a problem for a time machine to solve.</p>
   </article>
-  <aside class="film"><b>Irandu Vaanam (2026, Tamil)</b>Directed by Ram Kumar. With Vishnu Vishal and Mamitha Baiju. Music by Dhibu Ninan Thomas.</aside>
+  <aside class="film"><b>Irandu Vaanam (2026, Tamil)</b>Directed by Ram Kumar. With Vishnu Vishal and Mamitha Baiju. Music by Dhibu Ninan Thomas.<small>Poster © Sathya Jyothi Films, shown here for review.</small></aside>
   <footer><a href="/movies/">All movie reviews</a><a href="/">skparidhi.github.io</a></footer>
 </main>
 </body>
