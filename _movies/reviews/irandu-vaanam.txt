@@ -2,6 +2,7 @@ title: She Said No. He Went Back Five Years.
 film: irandu-vaanam
 date: 2026-12-25
 show-rating: no
+link-to: letterboxd
 intro: Irandu Vaanam is beautifully made and easy to love. That’s why we should talk about what it calls romance.
 spoilers: Big ones, including the ending.
 about: Irandu Vaanam (2026, Tamil)
