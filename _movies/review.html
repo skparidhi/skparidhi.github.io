@@ -22,7 +22,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/movies/movies.css">
 </head>
-<body>
+<body class="review">
 <header class="opening">
   <div class="sky" aria-hidden="true"><img src="ambient.jpg" alt=""></div>
   <nav class="crumbs" aria-label="Breadcrumb"><a href="/movies/">‹ Movies</a></nav>
@@ -30,7 +30,7 @@
     <div>
       <h1>${title}</h1>
       <p class="dek">${intro}</p>${verdict}
-      <p class="by">By Paridhi Subbaian Kaliamoorthy · <time datetime="${date}">${day}</time></p>
+      <p class="by">By Paridhi Subbaian Kaliamoorthy <span>·</span> <time datetime="${date}">${day}</time></p>
     </div>
     <div class="poster"><img src="poster.jpg" width="${w}" height="${h}" alt="${alt}" style="view-transition-name:poster-${film}"></div>
   </div>
