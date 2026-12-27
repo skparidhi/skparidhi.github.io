@@ -154,37 +154,6 @@ def write_review(r):
     (SITE / r["film"] / "index.html").write_text(page, encoding="utf-8", newline="\n")
 
 
-def feature(r):
-    url, (w, h) = f"/movies/{r['film']}/", r["size"]
-    when = f"{datetime.date.fromisoformat(r['date']):%B %Y}"
-    return f'''  <div class="sky" aria-hidden="true"><img src="{r['film']}/ambient.jpg" alt=""></div>
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="/">‹ Paridhi</a></nav>
-  <div class="feature">
-    <div>
-      <h1>Movies. <span>Thoughts on films I can’t stop arguing about.</span></h1>
-      <h2><a href="{url}">{text(r['title'])}</a></h2>
-      <p class="dek">{text(r['intro'])}</p>
-      <p class="meta">{stars(r['rating']) if r['rating'] else ''}{text(r['film-name'])}, {when}.{' Spoilers.' if r.get('spoilers') else ''}</p>
-      <a class="btn" href="{url}">Read the review</a>
-    </div>
-    <a class="poster" href="{url}" tabindex="-1" aria-hidden="true"><img src="{r['film']}/poster.jpg" width="{w}" height="{h}" alt="" style="view-transition-name:poster-{r['film']}"></a>
-  </div>'''
-
-
-def more(reviews):
-    if not reviews:
-        return ""
-    cards = "\n".join(
-        f'''    <li><a href="/movies/{r['film']}/"><img src="{r['film']}/poster.jpg" width="{r['size'][0]}" height="{r['size'][1]}" alt="" loading="lazy" style="view-transition-name:poster-{r['film']}">'''
-        f'''<b>{text(r['title'])}</b><span>{stars(r['rating']) if r['rating'] else ''}{text(r['film-name'])}</span></a></li>''' for r in reviews)
-    return f'''  <section class="more">
-    <h2>More reviews</h2>
-    <ul>
-{cards}
-    </ul>
-  </section>'''
-
-
 # ---------- The film list ----------
 def row(f, on_site):
     t = html.escape(f.title)
@@ -225,7 +194,7 @@ def main():
         for r in range(1, 11))
 
     page = PAGE.read_text(encoding="utf-8")
-    blocks = {"feature": feature(reviews[0]), "more": more(reviews[1:]), "log": log, "bars": bars}
+    blocks = {"log": log, "bars": bars}
     words = {"total": str(len(films)), "unrated": str(count[0]), "updated": day(read_state()["updated"])}
     for key, value in {**blocks, **words}.items():
         value = f"\n{value}\n" if key in blocks and value else value

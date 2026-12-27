@@ -23,7 +23,7 @@ The feed only holds your 10 latest diary entries. Films you rate without logging
 
 1. Open the `_movies/reviews` folder and choose **Add file → Upload files**.
 2. Upload two files: the review as a `.txt` file and the poster as a JPG or PNG. Name both after the film's Letterboxd address, for example `kaithi.txt` and `kaithi.jpg`.
-3. Choose **Commit changes**. The review gets its own page, goes to the top of Movies, and its film links to it.
+3. Choose **Commit changes**. The review gets its own page, and its film links to it from the seats and the list.
 
 The text file starts with a few details, then an empty line, then the review:
 
