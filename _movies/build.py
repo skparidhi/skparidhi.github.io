@@ -13,7 +13,7 @@ PAGE = SITE / "index.html"
 # One colour per half star. Each is brighter than the last, and all stand out from the page.
 RAMP = ["#4a5f89", "#56618b", "#68678a", "#7d6f85", "#987a82",
         "#b38778", "#cb976d", "#e2ab6a", "#f2c47c", "#ffe3a8"]
-FIELDS = {"title", "film", "date", "intro", "poster", "film-name", "about", "credits", "poster-credit", "poster-description", "spoilers"}
+FIELDS = {"title", "film", "date", "intro", "poster", "film-name", "about", "credits", "poster-credit", "poster-description", "spoilers", "show-rating"}
 NEW_TAB = ' target="_blank" rel="noopener"'
 
 
@@ -84,7 +84,10 @@ def load_review(path, films):
         raise Problem(f"{name} has no review text. Leave an empty line, then write the review.")
     film = films.get(r["film"])
     r["film-name"] = r.get("film-name") or (film.title if film else r["film"].replace("-", " ").title())
-    r["rating"] = film.rating if film else 0
+    show = r.get("show-rating", "yes").lower()
+    if show not in ("yes", "no"):
+        raise Problem(f"{name}: show-rating should be yes or no")
+    r["rating"] = film.rating if film and show == "yes" else 0
     r["body"] = "\n".join(f'    <p class="big">{inline(b[1:].strip())}</p>' if b.startswith(">") else f"    <p>{inline(b)}</p>"
                           for b in blocks)
     return r

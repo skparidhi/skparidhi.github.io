@@ -48,7 +48,7 @@ Use *one star* for italics, **two stars** for bold, and [words](https://example.
 
 - `title`, `film`, `date`, `intro` and `poster` are needed. The rest can be left out.
 - `film` is the last part of the film's address: letterboxd.com/film/**kaithi**/
-- The stars come from your Letterboxd rating.
+- The stars come from your Letterboxd rating. Add the line `show-rating: no` to leave them off a review. The film list still shows them.
 - To fix a typo, open the `.txt` file here, click the pencil, edit and commit.
 - To remove a review, delete its `.txt` file and its folder inside `movies`.
 
