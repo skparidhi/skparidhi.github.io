@@ -201,8 +201,6 @@ def main():
         page, n = re.subn(rf"(<!--{key}-->).*?(<!--/{key}-->)", lambda m: m[1] + value + m[2], page, flags=re.S)
         if n != 1:
             raise Problem(f"movies/index.html has lost its <!--{key}--> marker.")
-    image = f"https://skparidhi.github.io/movies/{reviews[0]['film']}/{reviews[0]['preview']}"
-    page = re.sub(r'(<meta property="og:image" content=")[^"]*', lambda m: m[1] + image, page)
     if page.count('<li data-r="') != len(films):
         raise Problem("The film list did not build correctly.")
     # Everything checked out, so write the pages

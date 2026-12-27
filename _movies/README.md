@@ -67,3 +67,4 @@ If this repository has no activity for 60 days, GitHub pauses the daily update a
 - `build.py`: rebuilds `movies/` from `films.txt`, `reviews/` and `review.html`. Needs Python 3.10+ and Pillow.
 - `.github/workflows/movies.yml`: the job itself.
 - The look lives in `movies/movies.css` and `movies/movies.js`.
+- `movies/preview.jpg`: the picture shown when the movies page is shared. It is a fixed picture of the seats, 1200 × 630.
