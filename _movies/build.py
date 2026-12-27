@@ -5,7 +5,7 @@
 Needs Pillow (pip install pillow) only when a review has a new poster.
 Jekyll skips folders that start with an underscore, so nothing in _movies is published.
 """
-import collections, datetime, html, io, re, string, sys
+import collections, datetime, hashlib, html, io, re, string, sys
 from films import HERE, SLUG, Problem, read, read_state
 
 SITE = HERE.parent / "movies"
@@ -15,6 +15,14 @@ RAMP = ["#4a5f89", "#56618b", "#68678a", "#7d6f85", "#987a82",
         "#b38778", "#cb976d", "#e2ab6a", "#f2c47c", "#ffe3a8"]
 FIELDS = {"title", "film", "date", "intro", "poster", "film-name", "about", "credits", "poster-credit", "poster-description", "spoilers", "show-rating"}
 NEW_TAB = ' target="_blank" rel="noopener"'
+
+
+def versioned(page):
+    """Name the exact version of the shared files, so a browser never pairs a new page with old saved styles."""
+    def stamp(m):
+        data = (SITE / m[1]).read_bytes().replace(b"\r\n", b"\n")
+        return f'"/movies/{m[1]}?v={hashlib.sha256(data).hexdigest()[:8]}"'
+    return re.sub(r'"/movies/(movies\.(?:css|js))(?:\?v=\w*)?"', stamp, page)
 
 
 def glyphs(r):
@@ -151,7 +159,7 @@ def write_review(r):
         spoilers=f'\n  <p class="spoiler"><strong>Spoilers ahead.</strong> {text(r["spoilers"])}</p>' if r.get("spoilers") else "",
         body=r["body"], about=about)
     (SITE / r["film"]).mkdir(exist_ok=True)
-    (SITE / r["film"] / "index.html").write_text(page, encoding="utf-8", newline="\n")
+    (SITE / r["film"] / "index.html").write_text(versioned(page), encoding="utf-8", newline="\n")
 
 
 # ---------- The film list ----------
@@ -206,7 +214,7 @@ def main():
     # Everything checked out, so write the pages
     for r in reviews:
         write_review(r)
-    PAGE.write_text(page, encoding="utf-8", newline="\n")
+    PAGE.write_text(versioned(page), encoding="utf-8", newline="\n")
     print(f"{len(films)} films, {len(films) - count[0]} rated, {len(reviews)} review{'s' * (len(reviews) != 1)}")
 
 

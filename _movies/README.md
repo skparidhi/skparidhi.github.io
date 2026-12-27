@@ -66,5 +66,5 @@ If this repository has no activity for 60 days, GitHub pauses the daily update a
 - `sync.py`: applies the feed or an export to `films.txt`. `state.json` remembers which feed entries were already applied.
 - `build.py`: rebuilds `movies/` from `films.txt`, `reviews/` and `review.html`. Needs Python 3.10+ and Pillow.
 - `.github/workflows/movies.yml`: the job itself.
-- The look lives in `movies/movies.css` and `movies/movies.js`.
+- The look lives in `movies/movies.css` and `movies/movies.js`. Run `build.py` after changing either: it updates the `?v=` in the pages, so visitors get the new version at once.
 - `movies/preview.jpg`: the picture shown when the movies page is shared. It is a fixed picture of the seats, 1200 × 630.
