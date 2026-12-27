@@ -23,7 +23,7 @@ The feed only holds your 10 latest diary entries. Films you rate without logging
 
 1. Open the `_movies/reviews` folder and choose **Add file → Upload files**.
 2. Upload two files: the review as a `.txt` file and the poster as a JPG or PNG. Name both after the film's Letterboxd address, for example `kaithi.txt` and `kaithi.jpg`.
-3. Choose **Commit changes**. The review gets its own page, and its film links to it from the seats and the list.
+3. Choose **Commit changes**. The review gets its own page on this site.
 
 The text file starts with a few details, then an empty line, then the review:
 
@@ -49,7 +49,7 @@ Use *one star* for italics, **two stars** for bold, and [words](https://example.
 - `title`, `film`, `date`, `intro` and `poster` are needed. The rest can be left out.
 - `film` is the last part of the film's address: letterboxd.com/film/**kaithi**/
 - The stars come from your Letterboxd rating. Add the line `show-rating: no` to leave them off a review. The film list still shows them.
-- The film links to the review on this site. Add the line `link-to: letterboxd` to link to your Letterboxd review instead. The page here stays online.
+- "Review" on the movies page always opens your Letterboxd review, never the page here. So post a review of the film on Letterboxd too, or it will have no "Review" link. Share the page here by its own address: skparidhi.github.io/movies/**kaithi**/
 - To fix a typo, open the `.txt` file here, click the pencil, edit and commit.
 - To remove a review, delete its `.txt` file and its folder inside `movies`.
 

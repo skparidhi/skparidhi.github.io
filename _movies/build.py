@@ -13,7 +13,7 @@ PAGE = SITE / "index.html"
 # One colour per half star. Each is brighter than the last, and all stand out from the page.
 RAMP = ["#4a5f89", "#56618b", "#68678a", "#7d6f85", "#987a82",
         "#b38778", "#cb976d", "#e2ab6a", "#f2c47c", "#ffe3a8"]
-FIELDS = {"title", "film", "date", "intro", "poster", "film-name", "about", "credits", "poster-credit", "poster-description", "spoilers", "show-rating", "link-to"}
+FIELDS = {"title", "film", "date", "intro", "poster", "film-name", "about", "credits", "poster-credit", "poster-description", "spoilers", "show-rating"}
 NEW_TAB = ' target="_blank" rel="noopener"'
 
 
@@ -96,8 +96,6 @@ def load_review(path, films):
     if show not in ("yes", "no"):
         raise Problem(f"{name}: show-rating should be yes or no")
     r["rating"] = film.rating if film and show == "yes" else 0
-    if r.get("link-to", "site").lower() not in ("site", "letterboxd"):
-        raise Problem(f"{name}: link-to should be site or letterboxd")
     r["body"] = "\n".join(f'    <p class="big">{inline(b[1:].strip())}</p>' if b.startswith(">") else f"    <p>{inline(b)}</p>"
                           for b in blocks)
     return r
@@ -165,12 +163,10 @@ def write_review(r):
 
 
 # ---------- The film list ----------
-def row(f, on_site):
+def row(f):
     t = html.escape(f.title)
-    review = f"/movies/{f.slug}/" if f.slug in on_site else f.review_link
-    link = ""
-    if review:
-        link = f'<a class="rv" href="{review}"{"" if review.startswith("/") else NEW_TAB} aria-label="My review of {t}">Review</a>'
+    # "Review" always opens Letterboxd, even when the film also has a long review on this site
+    link = f'<a class="rv" href="{f.review_link}"{NEW_TAB} aria-label="My review of {t}">Review</a>' if f.review_link else ""
     st = stars(f.rating) if f.rating else '<span class="st none">Not rated</span>'
     return f'<li data-r="{f.rating}" data-y="{f.year}"><a class="t" href="{f.link}"{NEW_TAB}>{t}</a>{link}{st}</li>'
 
@@ -192,8 +188,7 @@ def main():
         years.setdefault(f.year, []).append(f)
     if list(years) != sorted(years, reverse=True):
         raise Problem("films.txt should run from the newest year to the oldest.")
-    on_site = {r["film"] for r in reviews if r.get("link-to", "site").lower() == "site"}
-    log = "\n".join(f'<section class="group"><h3>{y}</h3><ul>\n' + "\n".join(row(f, on_site) for f in fs) + "\n</ul></section>"
+    log = "\n".join(f'<section class="group"><h3>{y}</h3><ul>\n' + "\n".join(row(f) for f in fs) + "\n</ul></section>"
                     for y, fs in years.items())
     count = collections.Counter(f.rating for f in films)
     top = max([v for k, v in count.items() if k], default=1)
